@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaisaKit money tools</title>
+<meta name="description" content="13 free money calculators for Indians: SIP, EMI, old vs new tax regime, FIRE, PPF, FD and more. No sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, useful, a little cheeky — money tools that just work
+   IDEA: a pharmacy-style box of money calculators; each tool is a labelled compartment
+   PICTURE: the live result block — big number, where-the-money-comes-from bar, year-by-year columns
+   COLOUR/TYPE: white, emerald #00a86b, pale pink #ffd6e0, black; Schibsted Grotesk 800 + 400
+   LAYOUT: name strip with label box, tool shelf, two rectangles (inputs | result), pink "how it works" strip */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#e9f5ef);--mut:light-dark(#4b4b4b,#a7c3b5);--em:#00a86b;--pk:light-dark(#ffd6e0,#3b1d27);--line:light-dark(#0b0b0b,#cfe6da);--box:light-dark(#fff,#071f15);--chip:light-dark(#f3f3f1,#0c2a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+header{border-bottom:3px solid var(--line);padding:clamp(24px,4vw,48px) 0}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:stretch}
+h1{font-size:clamp(40px,7vw,72px);letter-spacing:-.02em}
+h1 span{background:var(--em);color:#0b0b0b;padding:0 .12em}
+.sub{font-size:18px;max-width:34em;margin:14px 0 0;color:var(--mut)}
+.label{background:var(--pk);border:3px solid var(--line);padding:16px 18px;display:grid;gap:6px;align-content:center;font-size:15px}
+.label div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-bottom:6px}
+.label div:last-child{border:0;padding:0}
+.label b{white-space:nowrap}
+.shelf{display:flex;flex-wrap:wrap;gap:18px 28px;padding:22px 0;border-bottom:3px solid var(--line)}
+.grp p{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);background:var(--chip);text-decoration:none;font-weight:600;white-space:nowrap}
+.chip:hover{background:var(--pk)}
+.chip.on{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.head{padding:28px 0 18px}
+h2{font-size:clamp(30px,4.5vw,44px)}
+.head p{margin:8px 0 0;font-size:17px;color:var(--mut);max-width:60ch}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:3px solid var(--line)}
+.inp{background:var(--box);padding:22px;display:grid;gap:18px;align-content:start;border-right:3px solid var(--line)}
+.fld label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.iw{display:flex;align-items:center;border:2px solid var(--line);background:var(--bg)}
+.iw span{padding:0 12px;font-weight:600;color:var(--mut);white-space:nowrap}
+.iw input{flex:1;border:0;background:transparent;color:var(--ink);font:600 18px "Schibsted Grotesk",sans-serif;min-height:46px;padding:0 12px;width:100%}
+.iw span+input{padding-left:0}
+input[type=range]{width:100%;accent-color:var(--em);margin:8px 0 0;height:24px}
+.reset{justify-self:start;min-height:44px;padding:0 16px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.out{background:var(--em);color:#0b0b0b;padding:clamp(20px,3vw,32px);display:grid;gap:18px;align-content:start}
+.lab{margin:0;font-weight:600;font-size:17px}
+.big{margin:0;font-weight:800;font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.full{margin:6px 0 0;font-size:15px}
+.bar{display:flex;height:22px;border:2px solid #0b0b0b;background:#fff}
+.bar i{display:block;height:100%}.s0{background:#0b0b0b}.s1{background:#fff}.s2{background:#ffd6e0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:8px}
+.leg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.k{width:14px;height:14px;border:2px solid #0b0b0b;display:inline-block}
+.cmp{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.cmp .tr{height:22px;border:2px solid #0b0b0b;background:rgba(255,255,255,.35)}
+.cmp .tr i{display:block;height:100%;background:#0b0b0b}
+.cmp strong{white-space:nowrap;text-align:right}
+.fig{position:relative;min-height:190px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{margin:0 0 4px;font-size:14px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 0;border-top:1.5px solid rgba(0,0,0,.35)}
+td.n{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+.note{background:var(--pk);border:3px solid var(--line);border-top:0;padding:18px 22px;font-size:15px}
+.note b{display:block;margin-bottom:4px}
+footer{padding:32px 0 48px;font-size:14px;color:var(--mut)}
+footer p{margin:4px 0}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.tool{grid-template-columns:minmax(0,1fr)}.inp{border-right:0;border-bottom:3px solid var(--line);order:2}.out{order:1}}
+@media(max-width:600px){.inp{grid-template-columns:minmax(0,1fr)}.cmp{grid-template-columns:5.5em minmax(0,1fr) auto}.shelf{gap:14px}}
+@media(min-width:821px){.inp{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.bar i,.cmp .tr i{transition:width .35s ease}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div>
+    <h1>Paisa<span>Kit</span></h1>
+    <p class="sub">13 free money calculators made for India. SIP, EMI, old vs new tax, FIRE and more. No sign-up, and nothing you type leaves your browser.</p>
+  </div>
+  <div class="label" aria-label="Rates used">
+    <div><span>Income tax rules</span><b>FY 2026-27</b></div>
+    <div><span>PPF rate</span><b>7.1% (Oct–Dec 2026)</b></div>
+    <div><span>Price</span><b>₹0, forever</b></div>
+  </div>
+</div></header>
+
+<nav class="wrap shelf" id="shelf" aria-label="Calculators"></nav>
+
+<main class="wrap">
+  <div class="head"><h2 id="tt">SIP calculator</h2><p id="td"></p></div>
+  <section class="tool">
+    <form class="inp" id="inp" autocomplete="off"></form>
+    <div class="out" id="out" aria-live="polite"></div>
+  </section>
+  <div class="note" id="note"></div>
+</main>
+
+<footer class="wrap">
+  <p>Made by shre_bm. These tools are for learning and quick planning, not financial advice. Check big decisions with a SEBI-registered adviser or a CA.</p>
+  <p>Returns on market-linked investments are never guaranteed. Tax figures assume a salaried resident under 60.</p>
+</footer>
+
+<script>
+{
+const R=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const S=x=>{const a=Math.abs(x);return a>=1e7?'₹'+(x/1e7).toFixed(2)+' Cr':a>=1e5?'₹'+(x/1e5).toFixed(2)+' L':R(x)};
+const F=(k,l,v,min,max,step,u)=>({k,l,v,min,max,step,u});
+const sipFor=(T,i,n)=>T<=0?0:i?T*i/(((1+i)**n-1)*(1+i)):T/n;
+const YR=new Date().getFullYear();
+const slab=(x,sl)=>{let t=0,p=0;for(const[l,r]of sl){if(x>p)t+=(Math.min(x,l)-p)*r;p=l}return t};
+const sur=(x,t,nw)=>t*(x>5e7?(nw?.25:.37):x>2e7?.25:x>1e7?.15:x>5e6?.1:0);
+const NEW=[[4e5,0],[8e5,.05],[12e5,.1],[16e5,.15],[2e6,.2],[24e5,.25],[Infinity,.3]];
+const OLD=[[25e4,0],[5e5,.05],[1e6,.2],[Infinity,.3]];
+
+const tools=[
+{g:'Grow money',id:'sip',n:'SIP',t:'SIP calculator',d:'See what a monthly SIP grows into. Add a yearly step-up to match your salary hikes.',
+f:[F('p','Monthly SIP',10000,500,200000,500,'₹'),F('r','Expected return a year',12,1,30,.5,'%'),F('y','Years',15,1,40,1,'yrs'),F('s','Increase SIP every year by',10,0,50,1,'%')],
+c:v=>{const i=v.r/1200;let b=0,inv=0;const ser=[];for(let m=0;m<v.y*12;m++){const a=v.p*(1+v.s/100)**Math.floor(m/12);inv+=a;b=(b+a)*(1+i);if(m%12==11)ser.push(b)}
+return{lab:`Your SIP after ${v.y} years`,big:b,split:[['You invest',inv],['Market adds',b-inv]],ser,cap:'Value at the end of each year',rows:[['Total invested',R(inv)],['Gains',R(b-inv)],['Monthly SIP in the last year',R(v.p*(1+v.s/100)**(v.y-1))]]}},
+note:'Money goes in at the start of each month and grows every month. 10–12% a year is a common long-term guess for Indian equity funds, but real returns go up and down.'},
+
+{g:'Grow money',id:'lumpsum',n:'Lumpsum',t:'Lumpsum calculator',d:'Invest once and leave it alone. Here is what it can become.',
+f:[F('p','Amount you invest once',100000,1000,10000000,1000,'₹'),F('r','Expected return a year',12,1,30,.5,'%'),F('y','Years',10,1,40,1,'yrs')],
+c:v=>{const ser=[];for(let y=1;y<=v.y;y++)ser.push(v.p*(1+v.r/100)**y);const b=ser[ser.length-1]||v.p;
+return{lab:`Value after ${v.y} years`,big:b,split:[['You invest',v.p],['Market adds',b-v.p]],ser,cap:'Value at the end of each year',rows:[['Invested',R(v.p)],['Gains',R(b-v.p)],['Money multiplies by',(b/v.p).toFixed(2)+'×']]}},
+note:'Uses yearly compounding. A rough rule: at 12% a year, money doubles in about 6 years.'},
+
+{g:'Grow money',id:'goal',n:'Goal planner',t:'Goal SIP planner',d:'Want a car, a house down payment or a wedding fund? Find the monthly SIP that gets you there, after inflation.',
+f:[F('c',"Goal cost in today's money",2000000,10000,50000000,10000,'₹'),F('y','Years to goal',8,1,40,1,'yrs'),F('f','Inflation a year',6,0,15,.5,'%'),F('r','Expected return a year',12,1,30,.5,'%')],
+c:v=>{const T=v.c*(1+v.f/100)**v.y,n=v.y*12,P=sipFor(T,v.r/1200,n);
+return{lab:'Monthly SIP you need',big:P,split:[['You invest',P*n],['Market adds',T-P*n]],rows:[[`Goal cost in ${YR+v.y}`,R(T)],['Total you invest',R(P*n)],['Extra cost from inflation',R(T-v.c)]]}},
+note:'The goal cost grows with inflation first, then the tool works out the SIP needed to reach it. For goals under 3–4 years, safer options like FDs or debt funds usually fit better than equity.'},
+
+{g:'Grow money',id:'ppf',n:'PPF',t:'PPF calculator',d:'Public Provident Fund: government-backed, tax-free, 15-year lock-in.',
+f:[F('d','Yearly deposit',150000,500,150000,500,'₹'),F('y','Years',15,15,50,5,'yrs'),F('r','Interest rate',7.1,1,12,.05,'%')],
+c:v=>{let b=0;const ser=[];for(let y=0;y<v.y;y++){b=(b+v.d)*(1+v.r/100);ser.push(b)}const inv=v.d*v.y;
+return{lab:`PPF value after ${v.y} years`,big:b,split:[['You deposit',inv],['Interest earned',b-inv]],ser,cap:'Balance at the end of each year',rows:[['Total deposited',R(inv)],['Interest (tax-free)',R(b-inv)],['Maturity amount (tax-free)',R(b)]]}},
+note:'PPF pays 7.1% for Oct–Dec 2026. The government reviews the rate every quarter. Deposit before 5 April to earn interest for the full year. Limits: ₹500 to ₹1.5 lakh a year. After 15 years you can extend in 5-year blocks.'},
+
+{g:'Grow money',id:'fd',n:'FD',t:'Fixed deposit calculator',d:'Bank FD maturity value, plus what you actually keep after tax.',
+f:[F('p','Deposit amount',500000,1000,50000000,1000,'₹'),F('r','FD interest rate',7,1,12,.05,'%'),F('y','Years',5,1,10,1,'yrs'),F('t','Your tax slab',30,0,30,5,'%')],
+c:v=>{const ser=[];for(let y=1;y<=v.y;y++)ser.push(v.p*(1+v.r/400)**(4*y));const b=ser[ser.length-1],int=b-v.p,tax=int*v.t/100*1.04;
+return{lab:`Maturity after ${v.y} years`,big:b,split:[['Deposit',v.p],['Interest after tax',int-tax],['Tax on interest',tax]],ser,cap:'Value at the end of each year',rows:[['Interest earned',R(int)],['Tax on interest (approx.)',R(tax)],['You keep',R(b-tax)]]}},
+note:'Most banks add FD interest every quarter. FD interest is taxed at your income-tax slab rate (plus 4% cess), so the return you keep is lower than the rate on paper.'},
+
+{g:'Grow money',id:'cagr',n:'CAGR',t:'CAGR calculator',d:'How fast did your investment really grow each year? Useful for stocks, funds and property.',
+f:[F('s','Starting value',100000,1000,50000000,1000,'₹'),F('e','Value today',250000,1000,100000000,1000,'₹'),F('y','Years held',5,1,40,.5,'yrs')],
+c:v=>{const g=v.s>0?(v.e/v.s)**(1/v.y)-1:0;
+return{lab:'Growth a year (CAGR)',bigTxt:(g*100).toFixed(2)+'%',full:`Your money went from ${R(v.s)} to ${R(v.e)}`,split:v.e>v.s?[['Start',v.s],['Growth',v.e-v.s]]:null,rows:[['Total gain',R(v.e-v.s)],['Absolute return',((v.e/v.s-1)*100).toFixed(1)+'%']]}},
+note:'CAGR is the steady yearly rate that would take the start value to today\'s value. It hides the ups and downs along the way. Compare it with inflation (about 5–6%) to see your real growth.'},
+
+{g:'Borrow',id:'emi',n:'EMI',t:'Loan EMI calculator',d:'Home, car or personal loan: your monthly EMI and how much interest you really pay.',
+f:[F('l','Loan amount',3000000,10000,50000000,10000,'₹'),F('r','Interest rate a year',8.5,1,24,.05,'%'),F('y','Tenure',20,1,30,1,'yrs')],
+c:v=>{const i=v.r/1200,n=v.y*12,E=i?v.l*i*(1+i)**n/((1+i)**n-1):v.l/n,tot=E*n,ser=[];
+for(let k=12;k<=n;k+=12)ser.push(Math.max(0,i?v.l*(1+i)**k-E*((1+i)**k-1)/i:v.l-E*k));
+return{lab:'Monthly EMI',big:E,split:[['Principal',v.l],['Interest',tot-v.l]],ser,cap:'Loan left at the end of each year',rows:[['Total interest',R(tot-v.l)],['Total you pay',R(tot)],['Interest as % of loan',((tot-v.l)/v.l*100).toFixed(0)+'%']]}},
+note:'Uses the standard reducing-balance EMI formula banks use. Early on, most of each EMI goes to interest, so small prepayments in the first few years save the most.'},
+
+{g:'Tax',id:'tax',n:'Old vs new tax',t:'Old vs new tax regime',d:'Put in your salary and deductions. See which regime leaves more money in your pocket for FY 2026-27.',
+f:[F('g','Gross salary a year',1500000,100000,50000000,10000,'₹'),F('c','80C (PF, ELSS, PPF, LIC)',150000,0,150000,5000,'₹'),F('d','80D (health insurance)',25000,0,100000,1000,'₹'),F('h','HRA exemption',0,0,2000000,5000,'₹'),F('l','Home loan interest',0,0,200000,5000,'₹'),F('o','Other deductions (80CCD(1B), 80E…)',0,0,500000,5000,'₹')],
+c:v=>{const xn=Math.max(0,v.g-75000);let tn=slab(xn,NEW);tn=xn<=12e5?0:Math.min(tn,xn-12e5);tn=(tn+sur(xn,tn,1))*1.04;
+const xo=Math.max(0,v.g-50000-Math.min(v.c,150000)-v.d-v.h-Math.min(v.l,200000)-v.o);let to=slab(xo,OLD);if(xo<=5e5)to=0;to=(to+sur(xo,to,0))*1.04;
+const diff=Math.abs(tn-to),lab=tn<to?'New regime saves you':to<tn?'Old regime saves you':'Both regimes cost the same';
+return{lab,big:diff,full:diff?'in tax every year':'',cmp:[['New regime',tn],['Old regime',to]],rows:[['Taxable income (new)',R(xn)],['Tax, new regime',R(tn)],['Taxable income (old)',R(xo)],['Tax, old regime',R(to)],['Monthly take-home before PF',R((v.g-Math.min(tn,to))/12)]]}},
+note:'New regime: ₹75,000 standard deduction, slabs 0/5/10/15/20/25/30%, no tax up to ₹12 lakh taxable income (₹12.75 lakh salary). Old regime: ₹50,000 standard deduction, slabs 0/5/20/30%, no tax up to ₹5 lakh taxable. 4% cess and surcharge above ₹50 lakh are included; surcharge marginal relief is not.'},
+
+{g:'Plan',id:'fire',n:'FIRE',t:'FIRE number',d:'Financial independence: how big a corpus you need to stop working, and the SIP that gets you there.',
+f:[F('m','Monthly expenses today',50000,5000,1000000,1000,'₹'),F('y','Years until you retire',20,1,50,1,'yrs'),F('f','Inflation a year',6,0,15,.5,'%'),F('w','Safe withdrawal rate',3.5,2,6,.25,'%'),F('s','Savings you already have',500000,0,100000000,10000,'₹'),F('r','Expected return a year',11,1,25,.5,'%')],
+c:v=>{const yE=v.m*12*(1+v.f/100)**v.y,C=yE/(v.w/100),have=v.s*(1+v.r/100)**v.y,P=sipFor(C-have,v.r/1200,v.y*12);
+return{lab:'Your FIRE number',big:C,split:[['Your savings grow to',Math.min(have,C)],['Still to build',Math.max(0,C-have)]],rows:[[`Yearly expenses in ${YR+v.y}`,R(yE)],['Monthly SIP needed',R(P)],['Corpus as years of expenses',(100/v.w).toFixed(0)+' years']]}},
+note:'Your expenses grow with inflation until you retire. The corpus is set so that taking out the withdrawal rate each year covers them. Many Indian FIRE planners use 3–3.5% because inflation here is higher than in the US, where the 4% rule comes from.'},
+
+{g:'Plan',id:'inflation',n:'Inflation',t:'Inflation calculator',d:'What things will cost in the future, and how much your money loses if it just sits there.',
+f:[F('c','Cost today',100000,100,50000000,100,'₹'),F('f','Inflation a year',6,0,15,.5,'%'),F('y','Years from now',10,1,50,1,'yrs')],
+c:v=>{const ser=[];for(let y=1;y<=v.y;y++)ser.push(v.c*(1+v.f/100)**y);const b=ser[ser.length-1];
+return{lab:`The same thing in ${YR+v.y} costs`,big:b,ser,cap:'Cost at the end of each year',rows:[[`What ${S(v.c)} buys in ${YR+v.y}`,R(v.c/(1+v.f/100)**v.y)],['Price goes up by',((b/v.c-1)*100).toFixed(0)+'%']]}},
+note:'India\'s retail inflation has averaged roughly 5–6% over the long run. Education and healthcare costs often rise faster, so use 8–10% for those.'},
+
+{g:'Plan',id:'budget',n:'50/30/20 budget',t:'50/30/20 budget',d:'Split your take-home pay into needs, wants and savings. Change the split to suit you.',
+f:[F('t','Monthly take-home pay',80000,5000,2000000,1000,'₹'),F('n','Needs (rent, EMI, bills, groceries)',50,0,100,5,'%'),F('w','Wants (eating out, shopping, trips)',30,0,100,5,'%')],
+c:v=>{const sv=Math.max(0,100-v.n-v.w),N=v.t*v.n/100,W=v.t*v.w/100,Sv=v.t*sv/100;
+return{lab:'Save and invest each month',big:Sv,full:`That is ${sv}% of your pay, or ${R(Sv*12)} a year`,cmp:[['Needs',N],['Wants',W],['Savings',Sv]],rows:[['Needs',R(N)],['Wants',R(W)],['Savings',R(Sv)]]}},
+note:'Savings is whatever is left after needs and wants. If your needs and wants add up to more than 100%, savings shows zero. Try paying yourself first: start the SIP on salary day.'},
+
+{g:'Plan',id:'emergency',n:'Emergency fund',t:'Emergency fund',d:'How much cash to keep aside for a job loss or a hospital bill, and how fast you can build it.',
+f:[F('e','Monthly essential expenses',40000,1000,1000000,1000,'₹'),F('m','Months to cover',6,1,24,1,'months'),F('h','Already saved for this',50000,0,50000000,5000,'₹'),F('t','Build it within',12,1,60,1,'months')],
+c:v=>{const need=v.e*v.m,gap=Math.max(0,need-v.h);
+return{lab:'Your emergency fund target',big:need,split:[['Already saved',Math.min(v.h,need)],['Still to build',gap]],rows:[['Still to build',R(gap)],[`Save a month to finish in ${v.t} months`,R(gap/v.t)]]}},
+note:'Keep it somewhere you can reach within a day: a savings account, sweep-in FD or liquid fund. Six months is a common rule. Use 9–12 months if your income is uneven or people depend on you. Health insurance comes first.'}
+];
+
+const $=id=>document.getElementById(id);
+let T,V,ro=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const load=t=>{try{const o=JSON.parse(localStorage.getItem('pk:'+t.id)||'null');if(o)return Object.assign(Object.fromEntries(t.f.map(f=>[f.k,f.v])),o)}catch(e){}return Object.fromEntries(t.f.map(f=>[f.k,f.v]))};
+const save=()=>{try{localStorage.setItem('pk:'+T.id,JSON.stringify(V))}catch(e){}};
+
+function shelf(){
+  const gs=[...new Set(tools.map(t=>t.g))];
+  $('shelf').innerHTML=gs.map(g=>`<div class="grp"><p>${g}</p><div class="chips">${tools.filter(t=>t.g==g).map(t=>`<a class="chip${t===T?' on':''}" href="#${t.id}"${t===T?' aria-current="page"':''}>${t.n}</a>`).join('')}</div></div>`).join('');
+}
+function inputs(){
+  $('inp').innerHTML=T.f.map(f=>{const pre=f.u=='₹';return`<div class="fld"><label for="f-${f.k}">${f.l}</label><div class="iw">${pre?'<span>₹</span>':''}<input id="f-${f.k}" data-k="${f.k}" type="number" inputmode="decimal" min="${f.min}" step="${f.step}" value="${V[f.k]}">${pre?'':`<span>${f.u}</span>`}</div><input type="range" aria-label="${esc(f.l)} slider" data-k="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}" value="${V[f.k]}"></div>`}).join('')+'<button type="button" class="reset" id="reset">Reset to example</button>';
+}
+function calc(){
+  const o=T.c(V);let h=`<div><p class="lab">${o.lab}</p><p class="big">${o.bigTxt||S(o.big)}</p>${o.full!==undefined?(o.full?`<p class="full">${o.full}</p>`:''):(o.big>=1e5?`<p class="full">${R(o.big)}</p>`:'')}</div>`;
+  if(o.split){const sp=o.split.map(s=>[s[0],Math.max(0,s[1])]),tot=sp.reduce((a,s)=>a+s[1],0)||1;
+    h+=`<div><div class="bar" role="img" aria-label="${sp.map(s=>s[0]+' '+S(s[1])).join(', ')}">${sp.map((s,j)=>`<i class="s${j}" style="width:${s[1]/tot*100}%"></i>`).join('')}</div><div class="leg">${sp.map((s,j)=>`<span><b class="k s${j}"></b>${s[0]} <strong>${S(s[1])}</strong></span>`).join('')}</div></div>`}
+  if(o.cmp){const mx=Math.max(...o.cmp.map(c=>c[1]),1);h+=`<div style="display:grid;gap:10px">${o.cmp.map(c=>`<div class="cmp"><span>${c[0]}</span><div class="tr"><i style="width:${c[1]/mx*100}%"></i></div><strong>${S(c[1])}</strong></div>`).join('')}</div>`}
+  if(o.ser&&o.ser.length>1)h+=`<div><p class="cap">${o.cap}</p><div class="fig"><svg id="cs" role="img" aria-label="${o.cap}"></svg></div></div>`;
+  h+=`<table>${o.rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table>`;
+  $('out').innerHTML=h;
+  if(ro)ro.disconnect();
+  const s=$('cs');if(s){const ser=o.ser;const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const n=ser.length,mx=Math.max(...ser)||1,top=22,bot=22,gap=W<520?2:4,bw=(W-gap*(n-1))/n;
+    let g='';ser.forEach((v,j)=>{const bh=(H-top-bot)*v/mx,x=j*(bw+gap);g+=`<rect x="${x}" y="${H-bot-bh}" width="${Math.max(1,bw)}" height="${bh}" fill="#0b0b0b"><title>Year ${j+1}: ${R(v)}</title></rect>`});
+    const lb=W<520?[0,n-1]:[0,Math.floor((n-1)/2),n-1];[...new Set(lb)].forEach(j=>{const x=j*(bw+gap)+bw/2;g+=`<text x="${x}" y="${H-5}" font-size="12" fill="#0b0b0b" text-anchor="${j==0?'start':j==n-1?'end':'middle'}">${j==0?'Yr 1':'Yr '+(j+1)}</text>`});
+    const li=ser.indexOf(mx),lx=li*(bw+gap)+bw/2;g+=`<text x="${lx}" y="15" font-size="13" font-weight="700" fill="#0b0b0b" text-anchor="${li>n/2?'end':'start'}">${S(mx)}</text>`;
+    s.innerHTML=g};ro=new ResizeObserver(draw);ro.observe(s)}
+}
+function show(){
+  const id=location.hash.slice(1);T=tools.find(t=>t.id==id)||tools[0];V=load(T);
+  $('tt').textContent=T.t;$('td').textContent=T.d;$('note').innerHTML=`<b>How this is worked out</b>${esc(T.note)}`;
+  document.title=T.t+' · PaisaKit';shelf();inputs();calc();
+}
+$('inp').addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;const v=parseFloat(el.value);if(isNaN(v))return;V[k]=v;
+  const twin=el.type=='range'?$('f-'+k):$('inp').querySelector(`input[type=range][data-k="${k}"]`);if(twin)twin.value=v;save();calc()});
+$('inp').addEventListener('submit',e=>e.preventDefault());
+$('inp').addEventListener('click',e=>{if(e.target.id=='reset'){V=Object.fromEntries(T.f.map(f=>[f.k,f.v]));try{localStorage.removeItem('pk:'+T.id)}catch(er){}inputs();calc()}});
+$('shelf').addEventListener('click',e=>{if(e.target.closest('.chip'))setTimeout(()=>$('tt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),0)});
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
